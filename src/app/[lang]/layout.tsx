@@ -15,6 +15,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CartHydrator } from "@/components/cart/CartHydrator";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Toast } from "@/components/ui/Toast";
+import { IntroSplash, introScript } from "@/components/layout/IntroSplash";
 
 const onest = Onest({
   subsets: ["latin", "cyrillic"],
@@ -81,6 +82,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <CartDrawer />
             <Toast />
             <CartHydrator />
+            <IntroSplash />
+            <script dangerouslySetInnerHTML={{ __html: introScript }} />
           </MotionProvider>
         </I18nProvider>
       </body>
