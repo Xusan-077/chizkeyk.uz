@@ -124,6 +124,7 @@ const uz = {
     hoursValue: "Har kuni 09:00–23:00 (bar 11:00–23:00). O'tirib yeyish uchun joylar bor.",
     phone: "Telefon",
     mapTitle: "Chizkeyk.uz xaritada",
+    openMap: "Yandex xaritada ochish",
   },
   footer: {
     about: "Cheesecake Uz — Toshkentdagi premium desertlar do'koni. Maxsus retseptlar asosida. 100 000 dan oshiq mijozlar.",

@@ -27,6 +27,7 @@ export async function BakeryJsonLd() {
           addressLocality: t.common.city,
           addressCountry: "UZ",
         },
+        geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
         hasMap: SITE.mapLink,
         openingHoursSpecification: [
           {

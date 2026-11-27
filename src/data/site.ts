@@ -22,7 +22,9 @@ export const SITE = {
   phoneHref: "tel:+998953222231",
   // "Manzil: Farobiy 358A" (latest Instagram posts)
   streetAddress: "Farobiy 358A",
-  // Yandex Maps (widget needs no API key)
-  mapEmbed: "https://yandex.uz/map-widget/v1/?text=" + encodeURIComponent("Toshkent, Farobiy ko'chasi, 358A") + "&z=16",
-  mapLink: "https://yandex.uz/maps/?text=" + encodeURIComponent("Toshkent, Farobiy ko'chasi, 358A"),
+  // Exact point from the Google Maps place "Chizkeyk Uz" (Фараби 358А)
+  geo: { lat: 41.3486039, lng: 69.1978768 },
+  // Yandex Maps widget (no API key), centred on the shop; the brand pin is drawn over the centre.
+  mapEmbed: "https://yandex.uz/map-widget/v1/?ll=69.1978768%2C41.3486039&z=17&l=map",
+  mapLink: "https://yandex.uz/maps/?pt=69.1978768%2C41.3486039&z=17&l=map",
 } as const;
