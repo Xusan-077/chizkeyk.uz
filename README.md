@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chizkeyk.uz — demo sayt
 
-## Getting Started
-
-First, run the development server:
+Marketing + buyurtma sayti (Next.js 16 App Router, TypeScript, Tailwind v4, Framer Motion, Zustand).
+Backend yo'q — barcha ma'lumotlar `src/data/*.ts` da. Buyurtmalar Telegram deep link (`t.me/chizkeykuz_admin?text=…`) orqali yuboriladi.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tuzilma
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/                 sahifalar: /, /menyu, /menyu/[slug], /buyurtma-tort, /biz-haqimizda
+                       + sitemap.ts, robots.ts, opengraph-image.tsx
+  components/
+    layout/            Header, Footer, MobileBar, TelegramFab, JsonLd (Bakery)
+    home/              Hero, TrustStrip, Bestsellers, CustomCakePromo, CoffeeBar, Reviews, InstagramGrid, Location
+    menu/              MenuBrowser (kategoriya tablari, ?k=<kategoriya>)
+    product/           ProductCard, AddToCart, QuickAdd, ProductGallery
+    cart/              CartDrawer, CheckoutForm, CartHydrator
+    order/             CustomCakeForm
+    ui/                Icons, Field, Reveal, Toast, QuantityStepper, …
+  data/                products, categories, reviews, instagram, site (aloqa ma'lumotlari)
+  lib/                 format.ts (narx + Telegram xabar), phone.ts (+998 mask), images.ts, date.ts
+  store/               cart.ts (Zustand + localStorage), toast.ts
+  types/               Product, Category, CartItem, Order, CustomCakeOrder, Review
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Ishga tushirishdan oldin almashtirish kerak
 
-## Learn More
+- `src/data/site.ts` — manzil, telefon, xarita koordinatalari, `NEXT_PUBLIC_SITE_URL`.
+- `src/lib/images.ts` — Unsplash placeholder rasmlar → haqiqiy mahsulot rasmlari.
+- `src/data/products.ts` — narxlar namunaviy.
 
-To learn more about Next.js, take a look at the following resources:
+## Django REST ga ulash
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`src/types` dagi turlar API shakliga mos. `src/data/products.ts` dagi `getProductBySlug`, `getBestsellers` va h.k.
+funksiyalarni `fetch` chaqiruvlariga almashtirish yetarli; buyurtma uchun `buildOrderMessage` o'rniga `Order` obyektini POST qilish mumkin.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Tillar (UZ / RU / EN)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Barcha sahifalar `src/app/[lang]/` ichida: `/uz`, `/ru`, `/en`. `src/proxy.ts` tilsiz manzillarni (`/menyu` → `/uz/menyu`) yo'naltiradi: avval `NEXT_LOCALE` cookie, keyin brauzer tili, aks holda `uz`.
+- Matnlar: `src/i18n/dictionaries/{uz,ru,en}.ts` (`uz` — asosiy, `ru`/`en` turi tekshiriladi).
+- Mahsulot nomlari/tavsiflari: `src/data/products.ts` da `{ uz, ru, en }` ko'rinishida.
+- Server komponentlarda `getI18n()`, client komponentlarda `useI18n()`.
+- Shriftlar: Onest (matn) + Playfair Display (sarlavhalar), ikkalasi ham kirillchani qo'llaydi.

@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-cream: #fbf5ec;
+  --color-cream-deep: #f5ebdc;
+  --color-choco: #3b2418;
+  --color-choco-soft: #6b4a3a;
+  --color-berry: #a84f57;
+  --color-berry-dark: #8e414a;
+  --color-butter: #f2d49b;
+  --color-butter-soft: #f8e6c2;
+  --color-telegram: #229ed9;
+  --color-pill: #f3efe9;
+  --color-card: #f3efe9;
+  --color-card-deep: #e9e2d8;
+  --color-gold: #b98a4c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Reviews loop: list is duplicated, so shifting by half (+ half the 1rem gap) is seamless */
+  --animate-reviews: reviews-loop 45s linear infinite;
+  @keyframes reviews-loop {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-50% - 0.5rem));
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-choco font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+  .font-display,
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
+  }
+  ::selection {
+    @apply bg-butter text-choco;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-berry;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
