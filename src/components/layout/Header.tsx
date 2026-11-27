@@ -31,7 +31,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50">
       <div className="rounded-b-[2rem] border-b border-choco/[0.06] bg-white">
-        <div className="mx-auto flex h-20 w-full max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:h-24 2xl:max-w-[90rem]">
+        <div className="mx-auto flex h-20 w-full max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:h-24">
           {/* Logo */}
           <Link
             href={href("/")}
@@ -39,15 +39,6 @@ export function Header() {
             className="shrink-0 pl-1 font-display text-2xl leading-none font-semibold tracking-tight whitespace-nowrap sm:text-[1.7rem]"
           >
             Chizkeyk<span className="text-berry">.uz</span>
-          </Link>
-
-          {/* City pill */}
-          <Link
-            href={href("/#aloqa")}
-            className="ml-2 hidden h-14 w-56 shrink-0 items-center justify-between rounded-2xl bg-pill px-4 text-[15px] transition hover:bg-card-deep 2xl:flex"
-          >
-            {t.common.city}
-            <PinIcon className="size-5" />
           </Link>
 
           {/* Nav */}
