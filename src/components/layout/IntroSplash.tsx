@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogoMark } from "./Logo";
 import { useI18n } from "@/i18n/client";
 import { SITE } from "@/data/site";
 
@@ -66,13 +65,10 @@ export function IntroSplash() {
       className="intro fixed inset-0 z-[200] grid cursor-pointer place-items-center px-6"
     >
       <div className="intro-content flex flex-col items-center text-center">
-        <span className="intro-logo">
-          <LogoMark className="size-28 sm:size-36" />
-        </span>
-        <p className="intro-word mt-7 font-display text-5xl font-semibold tracking-tight text-choco sm:text-7xl">
+        <p className="intro-word font-display text-6xl font-semibold tracking-tight text-choco sm:text-8xl">
           Chizkeyk<span className="text-berry">.uz</span>
         </p>
-        <p className="intro-desc mt-4 max-w-md text-base text-choco-soft sm:text-lg">{t.common.tagline}</p>
+        <p className="intro-desc mt-5 max-w-md text-base text-choco-soft sm:text-lg">{t.common.tagline}</p>
         <p className="intro-desc mt-1 text-sm text-choco-soft/70">
           {t.common.city} • {SITE.hours.open}–{SITE.hours.close}
         </p>

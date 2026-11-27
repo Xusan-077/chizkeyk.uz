@@ -5,7 +5,6 @@ import { getI18n } from "@/i18n/server";
 import { localePath, tr } from "@/i18n/config";
 import { ClockIcon, InstagramIcon, PhoneIcon, PinIcon, TelegramIcon } from "@/components/ui/Icons";
 import { NAV_LINKS } from "./nav";
-import { LogoMark } from "./Logo";
 
 export async function Footer() {
   const { locale, t } = await getI18n();
@@ -15,11 +14,8 @@ export async function Footer() {
     <footer className="mt-24 rounded-t-[2rem] bg-choco pb-28 text-cream md:pb-10">
       <div className="container-page grid gap-10 pt-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href={href("/")} className="flex items-center gap-3 font-display text-3xl font-semibold">
-            <LogoMark className="size-12" />
-            <span>
-              Chizkeyk<span className="text-butter">.uz</span>
-            </span>
+          <Link href={href("/")} className="font-display text-4xl font-semibold tracking-tight">
+            Chizkeyk<span className="text-butter">.uz</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm text-cream/70">{t.footer.about}</p>
           <div className="mt-5 flex gap-2">
