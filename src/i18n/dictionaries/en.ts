@@ -125,7 +125,6 @@ const en: Dictionary = {
     hoursValue: "Daily 09:00–23:00 (bar 11:00–23:00). Seating available.",
     phone: "Phone",
     mapTitle: "Chizkeyk.uz on the map",
-    openMap: "Open in Yandex Maps",
   },
   footer: {
     about: "Cheesecake Uz — a premium dessert shop in Tashkent. Signature recipes. Over 100,000 customers.",
